@@ -1,7 +1,7 @@
 package utils;
 
 public enum Action {
-  MOVE,SPEAK,
+  MOVE,SPEAK, IGNORE, MONITOR,
 
   FLY_AWAY, CHANGE_HEIGHT,
   CULBIT, MAKE_SOUND,

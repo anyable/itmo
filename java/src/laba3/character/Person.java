@@ -1,5 +1,4 @@
 package character;
-import utils.Action;
 
 public abstract class Person extends BookCharacter {
   private final int age;
@@ -7,6 +6,9 @@ public abstract class Person extends BookCharacter {
 
   protected Person(String name, Mood mood, Location location,
     Condition condition, int age, Gender gender) {
+      if (age < 0) {
+        throw new IllegalArgumentException("Not correct age\n");
+      }
       super(name, mood, location, condition);
       this.age = age;
       this.gender = gender;
@@ -19,11 +21,9 @@ public abstract class Person extends BookCharacter {
     return gender;
   }
 
-  @Override
-  public abstract boolean canPerform(Action act);
-  @Override
-  public abstract void performAction(Action action);
-
+  public void speak(String s) {
+    System.out.println(s);
+  }
 }
 
 enum Gender {

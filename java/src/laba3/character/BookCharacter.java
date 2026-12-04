@@ -33,9 +33,22 @@ public abstract class BookCharacter implements Actionable{
   }
 
   @Override
-  public abstract boolean canPerform(Action act);
+  public boolean canPerform(Action act) {
+    if (act == null) return false;
+    for (Action tmpAct : validAction) {
+      if (act.equals(tmpAct)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   @Override
-  public abstract void performAction(Action action);
+  public void performAction(Action action) throws InvalidActionException{
+    if (!canPerform(action)) {
+      throw new InvalidActionException(name, action);
+    }
+  }
 
   //есть контракт на реализацию интерфейса
   //  но у каждого наследника оно свое
@@ -48,17 +61,3 @@ public abstract class BookCharacter implements Actionable{
   @Override
   public abstract String toString();
 }
-
-enum Mood {
-  HAPPY, SCARED, CALM, ANGRY, SAD, SURPRISED
-}
-
-enum Location {
-  HOUSE, KITCHEN, BEDROOM, OUTSIDE, ROOF
-}
-
-enum Condition {
-  ACTIVE, SLEEPING, HIDING,
-  DISAPPERED, WATCHING
-}
-
