@@ -1,4 +1,10 @@
+package ghost;
+
 import java.util.Objects;
+import enviroment.NightEnviroment;
+import utilits.Utilits;
+import characters.*;
+import audio.Sound;
 
 public final class Ghost extends BookCharacter implements FlyAble {
   private final String size;
@@ -6,17 +12,17 @@ public final class Ghost extends BookCharacter implements FlyAble {
   private Fly fly;
   private int energy;
 
-  private static void checkNull(Object o, String nameParametrs) {
+/*   private static void checkNull(Object o, String nameParametrs) {
     if (o == null) {
       throw new IllegalArgumentException("Not correct " + nameParametrs + " not be null");
     }
-  }
+  } */
 
   public Ghost(String name, String size, Sound sound, Fly fly, int energy) {
     super(name, Role.VILLAIN, "Vazastan");
     checkEmptyNull(size, "Size");
-    checkNull(sound, "Sound");
-    checkNull(fly, "Fly");
+    Utilits.checkNull(sound, "Sound");
+    Utilits.checkNull(fly, "Fly");
     if (energy < 0) {
       throw new IllegalArgumentException("Not correct value energy");
     }
@@ -46,28 +52,17 @@ public final class Ghost extends BookCharacter implements FlyAble {
 
 
   public void setSound(Sound newSound) {
-    checkNull(newSound, "Sound");
+    Utilits.checkNull(newSound, "Sound");
     this.sound = newSound;
   }
 
   public void setFly(Fly newFly) {
-    checkNull(newFly, "Fly");
+    Utilits.checkNull(newFly, "Fly");
     this.fly = newFly;
   }
 
   public void setEnergy(int valueEnergy) {
     this.energy += valueEnergy;
-  }
-
-  @Override
-  public void fly(TypeFly type, NightEnviroment environment) throws FlightException {
-    fly.move(type, environment, this);
-    energy -= type.getEnergyCost();
-  }
-
-  @Override
-  public int chanceCatch(NightEnviroment env) {
-    return (energy / 10) * env.getDarkness() / 2 * env.getVisibility() / 3;
   }
 
   public void describeFlight() {
@@ -85,6 +80,18 @@ public final class Ghost extends BookCharacter implements FlyAble {
       case DRIFT -> "drifts with the wind";
     };
   }
+
+  @Override
+  public void fly(TypeFly type, NightEnviroment environment) throws FlightException {
+    fly.move(type, environment, this);
+    energy -= type.getEnergyCost();
+  }
+
+  @Override
+  public int chanceCatch(NightEnviroment env) {
+    return (energy / 10) * env.getDarkness() / 2 * env.getVisibility() / 3;
+  }
+
 
   @Override
   public String describe() {

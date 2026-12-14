@@ -1,3 +1,5 @@
+package audio;
+
 public enum Mood {
   SAD,
   CALM,

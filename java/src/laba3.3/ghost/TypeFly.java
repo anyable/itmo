@@ -1,3 +1,5 @@
+package ghost;
+
 public enum TypeFly {
   CIRCLE(10), //по кругу
   APPROACH(30), //приближение

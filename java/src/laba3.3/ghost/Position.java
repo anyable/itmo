@@ -1,3 +1,5 @@
+package ghost;
+
 public record Position(double hight, double distance) {
   //проверка на валидность данных
   public Position {

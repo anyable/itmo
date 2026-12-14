@@ -1,3 +1,5 @@
+package characters;
+
 import java.util.Objects;
 
 public final class FrakenBok extends Person implements Visibility{
@@ -68,6 +70,18 @@ public final class FrakenBok extends Person implements Visibility{
     this.watching = !this.watching;
   }
 
+  public void ignore(Person person) {
+    System.out.println(getName() + " ignores " + person.getName());
+  }
+
+  public void stopWatching() {
+    this.watching = false;
+  }
+
+  public boolean wantToWatch() {
+    return attentionToWindow > 20;
+  }
+
   @Override
   public void listen(Person speaker) {
     if (speaker instanceof Baby && hurtful < 20) {
@@ -126,18 +140,6 @@ public final class FrakenBok extends Person implements Visibility{
     } else {
       System.out.println(getName() + " does not observe " + character.getName());
     }
-  }
-
-  public void ignore(Person person) {
-    System.out.println(getName() + " ignores " + person.getName());
-  }
-
-  public void stopWatching() {
-    this.watching = false;
-  }
-
-  public boolean wantToWatch() {
-    return attentionToWindow > 20;
   }
 
   @Override

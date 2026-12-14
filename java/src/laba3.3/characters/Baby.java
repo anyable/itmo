@@ -1,3 +1,5 @@
+package characters;
+
 import java.lang.Math;
 import java.util.Objects;
 

@@ -1,3 +1,5 @@
+package enviroment;
+
 import java.util.Objects;
 
 public final class NightEnviroment {

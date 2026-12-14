@@ -1,15 +1,20 @@
 //прочекать
+package enviroment;
+
 import java.util.Objects;
+import characters.Visibility;
+import ghost.Ghost;
+import utilits.Utilits;
 
 public final class Window {
   private boolean isOpen;
   private final double viewRange;
 
-  private static void checkNull(Object o, String nameParametrs) {
+/*   private static void checkNull(Object o, String nameParametrs) {
     if (o == null) {
       throw new IllegalArgumentException("Not correct " + nameParametrs + " not be null");
     }
-  }
+  } */
 
   public Window(boolean isOpen, double viewRange) {
     if (!Double.isFinite(viewRange) || viewRange <= 0) {
@@ -36,8 +41,8 @@ public final class Window {
   }
 
   public boolean canSee(Ghost ghost, NightEnviroment environment) {
-    checkNull(ghost, "Ghost");
-    checkNull(environment, "Nighnt Enviroment");
+    Utilits.checkNull(ghost, "Ghost");
+    Utilits.checkNull(environment, "Nighnt Enviroment");
 
     double visibilityFactor = 0.25 + 0.75 * environment.getVisibility() / 100.0;
     double darknessFactor = 1.0 - 0.35 * environment.getDarkness() / 100.0;
@@ -46,8 +51,8 @@ public final class Window {
   }
 
   public boolean canSee(Visibility vis, NightEnviroment env) {
-    checkNull(vis, "Visitibility");
-    checkNull(env, "Nighnt Enviroment");
+    Utilits.checkNull(vis, "Visitibility");
+    Utilits.checkNull(env, "Nighnt Enviroment");
 
     return ((vis.getVisibility() - env.getDarkness()) > 98 ) ? true : false;
   }

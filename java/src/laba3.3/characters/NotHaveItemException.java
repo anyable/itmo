@@ -1,3 +1,5 @@
+package characters;
+
 public final class NotHaveItemException extends Exception {
   private final String characterName;
 

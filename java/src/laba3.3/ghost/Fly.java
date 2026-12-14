@@ -1,19 +1,23 @@
 //прочекать
+package ghost;
+
 import java.util.Objects;
+import enviroment.NightEnviroment;
+import utilits.Utilits;
 
 public final class Fly {
   private TypeFly type;
   private Position position;
 
-  private static void checkNull(Object o, String nameParamets) {
+/*   private static void checkNull(Object o, String nameParamets) {
     if (o == null) {
       throw new IllegalArgumentException(nameParamets + " not be null");
     }
-  }
+  } */
 
   public Fly(TypeFly type, Position position) {
-    checkNull(type, "Type fly");
-    checkNull(position, "Position");
+    Utilits.checkNull(type, "Type fly");
+    Utilits.checkNull(position, "Position");
     this.type = type;
     this.position = position;
   }
@@ -30,9 +34,9 @@ public final class Fly {
   public void move(TypeFly newType, NightEnviroment environment,
     Ghost ghost) throws FlightException {
       //проверка на валидность данных
-      checkNull(newType, "Type fly");
-      checkNull(environment, "Night Enviroment");
-      checkNull(ghost.getName(), "Ghost name");
+      Utilits.checkNull(newType, "Type fly");
+      Utilits.checkNull(environment, "Night Enviroment");
+      Utilits.checkNull(ghost.getName(), "Ghost name");
 
       //необходимая энергия для этого полета
       int requiredEnergy = newType.getEnergyCost();

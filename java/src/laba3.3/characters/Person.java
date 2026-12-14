@@ -1,6 +1,9 @@
-import java.util.Objects;
+package characters;
 
-public abstract class Person extends BookCharacter implements ActionPupil {
+import java.util.Objects;
+import ghost.FlyAble;
+import enviroment.NightEnviroment;
+public abstract class Person extends BookCharacter implements Action {
   private final int age;
   private final Gender gender;
   private final String occupation;

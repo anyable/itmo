@@ -1,3 +1,5 @@
+package ghost;
+
 public final class FlightException extends Exception {
   private final String ghostName;
   private final TypeFly action;

@@ -1,3 +1,5 @@
+package characters;
+
 public record Item(String title, String place, String descript) {
   public Item {
     if (title == null || title.isBlank()) {
