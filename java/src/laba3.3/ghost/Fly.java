@@ -1,4 +1,3 @@
-//прочекать
 package ghost;
 
 import java.util.Objects;

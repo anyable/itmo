@@ -6,8 +6,7 @@ public abstract class BookCharacter {
   private final String name;
   private final Role role;
   private final String city;
-  //нет гарантии что одинаковые предметы не хранятся в массиве
-  private ArrayList<Item> items = new ArrayList<>(); //посмотреть как выделяется
+  private ArrayList<Item> items = new ArrayList<>();
   public abstract String describe();
 
   protected BookCharacter(String name, Role role, String city) {

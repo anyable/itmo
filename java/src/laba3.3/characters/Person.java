@@ -10,7 +10,7 @@ public abstract class Person extends BookCharacter implements Action {
   private final String occupation;
 
   public abstract String describe();
-  //просто прописанный контракт
+
   public abstract void listen(Person speaker);
 
   public abstract void watch(BookCharacter target);
@@ -23,7 +23,6 @@ public abstract class Person extends BookCharacter implements Action {
 
   public abstract void observe(BookCharacter character, String event);
 
-  //не хочу чтобы другие могли извне создавать людей, только определенных
   protected Person(String name, Role role, String city, int age,
     Gender gender, String occupation) {
       super(name, role, city);

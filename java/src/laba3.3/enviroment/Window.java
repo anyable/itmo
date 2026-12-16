@@ -1,4 +1,3 @@
-//прочекать
 package enviroment;
 
 import java.util.Objects;
@@ -9,12 +8,6 @@ import utilits.Utilits;
 public final class Window {
   private boolean isOpen;
   private final double viewRange;
-
-/*   private static void checkNull(Object o, String nameParametrs) {
-    if (o == null) {
-      throw new IllegalArgumentException("Not correct " + nameParametrs + " not be null");
-    }
-  } */
 
   public Window(boolean isOpen, double viewRange) {
     if (!Double.isFinite(viewRange) || viewRange <= 0) {
