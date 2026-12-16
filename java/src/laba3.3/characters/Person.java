@@ -3,6 +3,7 @@ package characters;
 import java.util.Objects;
 import ghost.FlyAble;
 import enviroment.NightEnviroment;
+
 public abstract class Person extends BookCharacter implements Action {
   private final int age;
   private final Gender gender;
@@ -34,9 +35,8 @@ public abstract class Person extends BookCharacter implements Action {
         throw new IllegalArgumentException("Not correct gender, gender does not be null");
       }
 
-      if (occupation == null || occupation.isBlank()) {
-        throw new IllegalArgumentException("Not correct ocuppation, does not be null/empty");
-      }
+      checkEmptyNull(occupation, "occupation");
+
       this.age = age;
       this.gender = gender;
       this.occupation = occupation;
@@ -87,4 +87,5 @@ public abstract class Person extends BookCharacter implements Action {
       + ", city=" + getCity() + ", age= " + age + ", gender= " + gender +
       ", occupation= " + occupation + "}";
   }
+
 }

@@ -9,12 +9,6 @@ public final class Fly {
   private TypeFly type;
   private Position position;
 
-/*   private static void checkNull(Object o, String nameParamets) {
-    if (o == null) {
-      throw new IllegalArgumentException(nameParamets + " not be null");
-    }
-  } */
-
   public Fly(TypeFly type, Position position) {
     Utilits.checkNull(type, "Type fly");
     Utilits.checkNull(position, "Position");
@@ -32,13 +26,11 @@ public final class Fly {
 
 
   public void move(TypeFly newType, NightEnviroment environment,
-    Ghost ghost) throws FlightException {
-      //проверка на валидность данных
+    Flyable ghost) throws FlightException {
       Utilits.checkNull(newType, "Type fly");
       Utilits.checkNull(environment, "Night Enviroment");
       Utilits.checkNull(ghost.getName(), "Ghost name");
 
-      //необходимая энергия для этого полета
       int requiredEnergy = newType.getEnergyCost();
       if (ghost.getEnergy() < requiredEnergy) {
         throw new FlightException(ghost.getName(), newType, ghost.getEnergy(), requiredEnergy);

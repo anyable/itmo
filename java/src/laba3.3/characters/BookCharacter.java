@@ -10,18 +10,19 @@ public abstract class BookCharacter {
   private ArrayList<Item> items = new ArrayList<>(); //посмотреть как выделяется
   public abstract String describe();
 
-  //защитила
   protected BookCharacter(String name, Role role, String city) {
-    if (name == null || name.isBlank()) {
-      throw new IllegalArgumentException("Name character does not be empty or null");
-    }
-    //если не роль будет то автоматическое исключение
-    if (city == null || city.isBlank()) {
-      throw new IllegalArgumentException("City live does not be empty or null");
-    }
+    checkEmptyNull(name, "name");
+    checkEmptyNull(city, "city");
+
     this.name = name;
     this.role = role;
     this.city = city;
+  }
+
+  protected static void checkEmptyNull(String value, String nameParametrs) {
+    if (value == null || value.isBlank()) {
+      throw new IllegalArgumentException("Not correct " + nameParametrs + " does not be null/empty");
+    }
   }
 
   public final String getName() {
@@ -41,18 +42,27 @@ public abstract class BookCharacter {
       throw new NotHaveItemException(name);
     }
 
-    return items;
+    return new ArrayList<>(items);
   }
 
   public void addItem(Item item) {
+    if (item == null) {
+      throw new IllegalArgumentException("Not correct Item");
+    }
     items.add(item);
   }
 
-  //протестить кажется как-будто не работает
   public void addItem(ArrayList< Item > newItems) {
-    for (int i = 0; i < items.size(); ++i) {
-      addItem(newItems.get(i));
-    }
+    ArrayList< Item > copy = new ArrayList<>(items);
+      try {
+        for (int i = 0; i < newItems.size(); ++i) {
+          addItem(newItems.get(i));
+        }
+      } catch (...) {
+        items = null;
+        items = copy;
+        throw;
+      }
   }
 
   public void deleteItem(Item item) {
@@ -71,15 +81,9 @@ public abstract class BookCharacter {
     if (item == null) {
       throw new IllegalArgumentException("List item does not be null");
     }
-    for (int i = 0; i < item.size(); ++i) {
-      this.deleteItem(item.get(i));
+    for (Item m : item) {
+      this.deleteItem(m);
     }
   }
 
-  //проверка на корректность строки
-  protected static void checkEmptyNull(String value, String nameParametrs) {
-    if (value == null || value.isBlank()) {
-      throw new IllegalArgumentException("Not correct " + nameParametrs + " does not be null/empty");
-    }
-  }
 }

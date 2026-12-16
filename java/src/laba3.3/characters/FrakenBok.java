@@ -48,21 +48,16 @@ public final class FrakenBok extends Person implements Visibility{
   public void setAttentionToWindow(int value) {
     if (value < 0) {
       throw new IllegalArgumentException("Value must not be negative");
+    } else {
+      this.attentionToWindow = value;
     }
-    if (this.attentionToWindow < value) {
-      this.attentionToWindow = 0;
-    }
-    this.attentionToWindow -= value;
   }
 
   public void setHurtful(int value) {
     if (value < 0) {
       throw new IllegalArgumentException("Value must not be negative");
-    }
-    if (this.hurtful < value) {
-      this.hurtful = 0;
     } else {
-      this.hurtful -= value;
+      this.hurtful = value;
     }
   }
 
@@ -83,18 +78,23 @@ public final class FrakenBok extends Person implements Visibility{
   }
 
   @Override
+  //некорректная логика
   public void listen(Person speaker) {
     if (speaker instanceof Baby && hurtful < 20) {
       Baby baby = (Baby) speaker;
 
       if (baby.getVoicePower() > 40) {
+          this.watching = true;
         System.out.println(getName() + " listen " + speaker.getName());
       } else {
+          this.watching = false;
         System.out.println(getName() + " does not hear " + speaker.getName());
       }
     } else if (hurtful < 20) {
+      this.watching = true;
       System.out.println(getName() + " listen " + speaker.getName());
     } else {
+      this.watching = false;
       System.out.println(getName() + " does not listen " + speaker.getName());
     }
   }

@@ -11,4 +11,5 @@ public final class NotHaveItemException extends Exception {
   public String getMessage() {
     return "Character " + characterName + " has not items in list";
   }
+
 }

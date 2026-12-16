@@ -1,7 +1,6 @@
 package ghost;
 
 public record Position(double hight, double distance) {
-  //проверка на валидность данных
   public Position {
     if (!Double.isFinite(hight) || !Double.isFinite(distance)) {
       throw new IllegalArgumentException("Coordinate must be finate");

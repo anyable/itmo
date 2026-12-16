@@ -1,3 +1,9 @@
+import characters.*;
+import enviroment.*;
+import audio.*;
+import ghost.*;
+
+
 public final class Main {
 
   private Main() {}
@@ -7,31 +13,38 @@ public final class Main {
     System.out.println("start history");
 
     Baby baby = new Baby("Malsh", 60, 80);
+    FrakenBok frakenBok = new FrakenBok("Fraken Bok", "normal", 70, 50, false);
 
-    FrakenBok frakenBok = new FrakenBok("Fraken Bok", "crazy",
-      70,50,false);
-
+    Window window = new Window(true, 300);
     NightEnviroment night = new NightEnviroment(20, 70, 80);
 
     Sound sound = new Sound(Volume.MEDIUM, Mood.SAD,60,true);
-
     Fly fly = new Fly(TypeFly.CIRCLE, new Position(60, 80));
-
-    Ghost ghost = new Ghost("Small ghost","small",
-      sound, fly, 200);
-
-    Window window = new Window(true, 300);
+    Ghost ghost = new Ghost("Small ghost","small", sound, fly, 200);
 
 
-    System.out.println("\nThe kid is trying to attract Miss Bok attention.");
 
-    baby.speak("Look at the ghost!", frakenBok);
+    if (baby.wantToPlay(frakenBok)) {
+      System.out.println(baby.getName() + "хочет поиграть");
+      baby.speak("Look at the ghost!", frakenBok);
+    } else {
+      System.out.println(baby.getName() + " не хочет играть");
+    }
+
+    frakenBok.listen(baby);
+    if (!frakenBok.getWatching()) {
+      frakenBok.ignore(baby);
+    }
+
+    
+
+/*     baby.speak("Look at the ghost!", frakenBok);
 
     frakenBok.listen(baby);
     frakenBok.ignore(baby);
 
 
-    System.out.println("\nMiss Bock does not take her eyes off the window.");
+    System.out.println("\nМисс Бок не сводит глаз с окна");
 
     frakenBok.setView("crazed look");
     frakenBok.watch("without taking your eyes off the window, ", ghost);
@@ -43,7 +56,7 @@ public final class Main {
       frakenBok.observe(ghost, "follows the mistical flight ");
     }
 
-    System.out.println("\nThe ghost begins to circle in the night.");
+    System.out.println("\nПризрак начинает кружить в ночи.");
 
     TypeFly[] flightActions = {
       TypeFly.CIRCLE,
@@ -86,7 +99,7 @@ public final class Main {
     }
 
     System.out.println("\nThe end");
-  }
+  } */
 }
 
 

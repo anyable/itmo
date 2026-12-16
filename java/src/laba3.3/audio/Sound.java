@@ -3,13 +3,6 @@ package audio;
 import utilits.Utilits;
 
 public record Sound(Volume volume, Mood mood, int duration, boolean playing) {
-
-/*   private static void checkNull(Object o, String nameParametrs) {
-    if (o == null) {
-      throw new IllegalArgumentException("Not correct " + nameParametrs + " does not be null");
-    }
-  } */
-
   public Sound {
     Utilits.checkNull(volume, "Volume");
     Utilits.checkNull(mood, "Mood");

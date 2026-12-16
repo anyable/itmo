@@ -7,8 +7,6 @@ public final class Baby extends Person implements Visibility{
   private int curiosity;
   private int voicePower;
 
-  //проверка корректности данных
-
   public Baby(String name, int curiosity, int voicePower) {
     super(name, Role.PACEFUL, "Stockgolm", 7, Gender.MAN, "scholl child");
       if (voicePower < 0) {
@@ -31,18 +29,19 @@ public final class Baby extends Person implements Visibility{
   }
 
   public void setCuriosity(int value) {
-    this.curiosity += value;
+    this.curiosity = value;
   }
 
-  public void setVoicePower(int value) {
-    if (this.voicePower < Math.abs(value)) {
-      this.voicePower = 0;
+  public void changeVoicePower(int value) {
+    if (this.voicePower + value <  0) {
+      throw new IllegalArgumentException("Not correct value for set voice");
     }
     else {
-      this.voicePower -= value;
+      this.voicePower += value;
     }
   }
 
+  //?????????????????????????????????????????????????????????????????????????????
   @Override
   public int getVisibility() {
     return getCuriosity() * 11;
@@ -62,27 +61,30 @@ public final class Baby extends Person implements Visibility{
 
   @Override
   public void watch(BookCharacter target) {
-    System.out.println(getName() + " watch over " + target.getName());
+    System.out.println(getName() + " watch on " + target.getName());
   }
 
   public void watch(String kindLook, BookCharacter character) {
-    System.out.println(getName() + " " + kindLook + " watch over " + character.getName());
+    System.out.println(getName() + " " + kindLook + " watch on " + character.getName());
   }
 
-
+  @Override
   public void speak(String phrase, Person listener) {
     if (this.voicePower > 40) {
       System.out.println(getName() + " speak " + listener.getName() + " " + phrase);
     }
     else {
+      /////
       System.out.println(getName() + " does not speak " + listener + " what, " + phrase);
     }
   }
 
+  @Override
   public void speak(String phrase) {
     System.out.println(getName() + " say " + phrase);
   }
 
+  @Override
   public void observe(BookCharacter character, String descript) {
     if (this.curiosity > 17) {
       System.out.println(getName() + " observe " + descript + character.getName());

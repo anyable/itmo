@@ -12,12 +12,6 @@ public final class Ghost extends BookCharacter implements FlyAble {
   private Fly fly;
   private int energy;
 
-/*   private static void checkNull(Object o, String nameParametrs) {
-    if (o == null) {
-      throw new IllegalArgumentException("Not correct " + nameParametrs + " not be null");
-    }
-  } */
-
   public Ghost(String name, String size, Sound sound, Fly fly, int energy) {
     super(name, Role.VILLAIN, "Vazastan");
     checkEmptyNull(size, "Size");
@@ -32,7 +26,6 @@ public final class Ghost extends BookCharacter implements FlyAble {
     this.fly = fly;
     this.energy = energy;
   }
-
 
   public final String getSize() {
     return size;
@@ -62,7 +55,10 @@ public final class Ghost extends BookCharacter implements FlyAble {
   }
 
   public void setEnergy(int valueEnergy) {
-    this.energy += valueEnergy;
+    if (energy < 0) {
+      throw new IllegalArgumentException("Not correct value energy");
+    }
+    this.energy = valueEnergy;
   }
 
   public void describeFlight() {
