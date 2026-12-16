@@ -58,10 +58,10 @@ public abstract class BookCharacter {
         for (int i = 0; i < newItems.size(); ++i) {
           addItem(newItems.get(i));
         }
-      } catch (...) {
+      } catch (IllegalArgumentException e) {
         items = null;
         items = copy;
-        throw;
+        throw e;
       }
   }
 

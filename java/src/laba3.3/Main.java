@@ -2,6 +2,7 @@ import characters.*;
 import enviroment.*;
 import audio.*;
 import ghost.*;
+import java.util.ArrayList;
 
 
 public final class Main {
@@ -15,7 +16,14 @@ public final class Main {
     Baby baby = new Baby("Malsh", 60, 80);
     FrakenBok frakenBok = new FrakenBok("Fraken Bok", "normal", 70, 50, false);
 
-    Window window = new Window(true, 300);
+    Window window = null;
+
+    try {
+      window = new Window(true, 300);
+    } catch (IllegalArgumentException e) {
+      System.out.println("Create not correct window: " + e.getMessage());
+    }
+
     NightEnviroment night = new NightEnviroment(20, 70, 80);
 
     Sound sound = new Sound(Volume.MEDIUM, Mood.SAD,60,true);
@@ -23,83 +31,71 @@ public final class Main {
     Ghost ghost = new Ghost("Small ghost","small", sound, fly, 200);
 
 
-
+    System.out.println("Малыш замечает движение за окном.");
+    baby.listen(frakenBok);
     if (baby.wantToPlay(frakenBok)) {
-      System.out.println(baby.getName() + "хочет поиграть");
-      baby.speak("Look at the ghost!", frakenBok);
+      baby.speak("Посмотри на привидение!", frakenBok);
+      frakenBok.listen(baby);
     } else {
-      System.out.println(baby.getName() + " не хочет играть");
+      System.out.println(baby.getName() + " пока не решается заговорить.");
     }
 
-    frakenBok.listen(baby);
     if (!frakenBok.getWatching()) {
       frakenBok.ignore(baby);
+      frakenBok.setView("безумный, неподвижный взгляд");
+      frakenBok.setWatching();
     }
+    frakenBok.watch("не отрывая глаз от окна,", ghost);
 
-    
-
-/*     baby.speak("Look at the ghost!", frakenBok);
-
-    frakenBok.listen(baby);
-    frakenBok.ignore(baby);
-
-
-    System.out.println("\nМисс Бок не сводит глаз с окна");
-
-    frakenBok.setView("crazed look");
-    frakenBok.watch("without taking your eyes off the window, ", ghost);
-
-
-    window.close();
-
+    if (!window.getIsOpen()) {
+      window.open();
+    }
     if (window.canSee(ghost, night)) {
-      frakenBok.observe(ghost, "follows the mistical flight ");
+      frakenBok.observe(ghost, "за полётом ");
+    } else {
+      System.out.println("Ночная темнота скрывает привидение; Фрекен Бок всматривается.");
+      night.setVisibility(25);
+      night.setDarkness(-15);
+      frakenBok.observe(ghost, "пытается разглядеть ");
     }
-
-    System.out.println("\nПризрак начинает кружить в ночи.");
 
     TypeFly[] flightActions = {
-      TypeFly.CIRCLE,
-      TypeFly.RETREAT,
-      TypeFly.APPROACH,
-      TypeFly.ASCEND,
-      TypeFly.DESASCEND,
-      TypeFly.CULBIT
+      TypeFly.CIRCLE, TypeFly.RETREAT, TypeFly.APPROACH,
+      TypeFly.ASCEND, TypeFly.DESASCEND, TypeFly.CULBIT
     };
-
     for (TypeFly action : flightActions) {
       try {
         ghost.fly(action, night);
         ghost.describeFlight();
+        if (action == TypeFly.RETREAT) {
+          night.setWindStrenght(5);
+        }
       } catch (FlightException e) {
         System.out.println(e.getMessage());
+        ghost.setEnergy(Math.min(1000, ghost.getEnergy() + 20));
+        System.out.println("Привидение собирается с силами.");
       }
     }
 
-    if (ghost.getSound().getMood() == Mood.SAD
-        && ghost.getSound().getIsPlaying()) {
-      System.out.println("\nThe sad sounds do not cease for a single moment.");
+    if (ghost.getSound().getIsPlaying()) {
+      System.out.print(ghost.getSound().getMood() + " звуки ");
+      if (ghost.getSound().getDuration() > 30) {
+        System.out.println("не смолкают ни на мгновение.");
+      } else {
+        System.out.println("скоро закочатся");
+      }
+      System.out.println("Громкость: " + ghost.getSound().getVolume()
+        + ", настроение мелодии: " + ghost.getSound().getMood() + ".");
     }
 
-    System.out.println("\nThe Malsh is checking his things.");
-
     try {
-      baby.getItems();
+      ArrayList< Item > babyItems = baby.getItems();
     } catch (NotHaveItemException e) {
-      System.out.println(e.getMessage());
+      System.out.println(e.getMessage() + ". Малыш проверяет пустые карманы.");
     }
 
-    // Обработка unchecked-исключения
-    System.out.println("\nChecking the correctness of window creation.");
-
-    try {
-      Window incorrectWindow = new Window(true, -1);
-    } catch (IllegalArgumentException e) {
-      System.out.println("Failed to create a window with incorrect parameters.");
-    }
-
-    System.out.println("\nThe end");
-  } */
+    System.out.println("the end history");
+  }
 }
 
 

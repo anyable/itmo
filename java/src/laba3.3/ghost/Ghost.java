@@ -88,6 +88,15 @@ public final class Ghost extends BookCharacter implements FlyAble {
     return (energy / 10) * env.getDarkness() / 2 * env.getVisibility() / 3;
   }
 
+  @Override
+  public String getNameFlyable() {
+    return this.getName();
+  }
+
+  @Override
+  public int getEnergyFlyable() {
+    return this.getEnergy();
+  }
 
   @Override
   public String describe() {

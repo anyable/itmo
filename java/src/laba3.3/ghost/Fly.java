@@ -26,14 +26,14 @@ public final class Fly {
 
 
   public void move(TypeFly newType, NightEnviroment environment,
-    Flyable ghost) throws FlightException {
+    FlyAble ghost) throws FlightException {
       Utilits.checkNull(newType, "Type fly");
       Utilits.checkNull(environment, "Night Enviroment");
-      Utilits.checkNull(ghost.getName(), "Ghost name");
+      Utilits.checkNull(ghost.getNameFlyable(), "Ghost name");
 
       int requiredEnergy = newType.getEnergyCost();
-      if (ghost.getEnergy() < requiredEnergy) {
-        throw new FlightException(ghost.getName(), newType, ghost.getEnergy(), requiredEnergy);
+      if (ghost.getEnergyFlyable() < requiredEnergy) {
+        throw new FlightException(ghost.getNameFlyable(), newType, ghost.getEnergyFlyable(), requiredEnergy);
       }
 
 

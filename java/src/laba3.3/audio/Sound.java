@@ -19,7 +19,7 @@ public record Sound(Volume volume, Mood mood, int duration, boolean playing) {
     return mood;
   }
 
-  public int grtDuration() {
+  public int getDuration() {
     return duration;
   }
 
