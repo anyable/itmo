@@ -55,7 +55,7 @@ public final class Ghost extends BookCharacter implements FlyAble {
   }
 
   public void setEnergy(int valueEnergy) {
-    if (energy < 0) {
+    if (valueEnergy < 0) {
       throw new IllegalArgumentException("Not correct value energy");
     }
     this.energy = valueEnergy;

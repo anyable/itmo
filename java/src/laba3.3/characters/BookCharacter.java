@@ -38,7 +38,7 @@ public abstract class BookCharacter {
   }
 
   public ArrayList< Item > getItems() throws NotHaveItemException {
-    if (items == null) {
+    if (items == null || items.isEmpty()) {
       throw new NotHaveItemException(name);
     }
 
@@ -53,6 +53,9 @@ public abstract class BookCharacter {
   }
 
   public void addItem(ArrayList< Item > newItems) {
+    if (newItems == null) {
+      throw new IllegalArgumentException("List can not be null");
+    }
     ArrayList< Item > copy = new ArrayList<>(items);
       try {
         for (int i = 0; i < newItems.size(); ++i) {

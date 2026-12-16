@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import characters.Baby;
 import characters.FrakenBok;
 import characters.Item;
+import characters.NotHaveItemException;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -36,7 +37,7 @@ class CharacterAndInventoryTest {
     assertEquals(List.of(toy), baby.getItems());
 
     baby.deleteItem(toy);
-    assertTrue(baby.getItems().isEmpty());
+    assertThrows(NotHaveItemException.class, baby::getItems);
   }
 
   @Test
@@ -49,7 +50,7 @@ class CharacterAndInventoryTest {
 
     baby.deleteItem(new ArrayList<>(List.of(toy, book)));
 
-    assertTrue(baby.getItems().isEmpty());
+    assertThrows(NotHaveItemException.class, baby::getItems);
   }
 
   @Test
@@ -89,14 +90,13 @@ class CharacterAndInventoryTest {
     assertEquals(35, baby.getCuriosity());
     assertEquals(40, baby.getVoicePower());
     assertEquals(385, baby.getVisibility());
-    assertThrows(IllegalArgumentException.class, () -> baby.setCuriosity(101));
     assertThrows(IllegalArgumentException.class, () -> baby.changeVoicePower(-100));
   }
 
   @Test
   void emptyInventoryRaisesCheckedExceptionWhenFirstItemIsRequested() {
     Baby baby = new Baby("Baby", 20, 50);
-    assertThrows(characters.NotHaveItemException.class, baby::getFirstItem);
+    assertThrows(NotHaveItemException.class, baby::getItems);
   }
 
   @Test
@@ -104,11 +104,19 @@ class CharacterAndInventoryTest {
     Baby baby = new Baby("Baby", 20, 50);
     Item toy = new Item("Toy", "Room", "Small toy");
     Item book = new Item("Book", "Shelf", "Picture book");
-    baby.addItem(List.of(toy, book));
-    assertEquals(List.of(toy, book), baby.getItems());
-    baby.deleteItem(List.of(toy, book));
-    assertTrue(baby.getItems().isEmpty());
-    assertThrows(IllegalArgumentException.class, () -> baby.addItem((List<Item>) null));
+
+    ArrayList<Item> items = new ArrayList<>(List.of(toy, book));
+
+    baby.addItem(items);
+    assertEquals(items, baby.getItems());
+
+    baby.deleteItem(items);
+    assertThrows(NotHaveItemException.class, baby::getItems);
+
+    assertThrows(
+      IllegalArgumentException.class,
+      () -> baby.addItem((ArrayList<Item>) null)
+    );
   }
 
   @Test

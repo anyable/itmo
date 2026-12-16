@@ -55,6 +55,9 @@ public abstract class Person extends BookCharacter implements Action {
   }
 
   public boolean canCatchFly(FlyAble s, NightEnviroment env) {
+    if (s == null || env == null) {
+      throw new IllegalArgumentException("Not correct argument");
+    }
     return (s.chanceCatch(env) > 300)? true : false;
   }
 

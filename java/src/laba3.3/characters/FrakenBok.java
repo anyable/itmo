@@ -78,7 +78,6 @@ public final class FrakenBok extends Person implements Visibility{
   }
 
   @Override
-  //некорректная логика
   public void listen(Person speaker) {
     if (speaker instanceof Baby && hurtful < 20) {
       Baby baby = (Baby) speaker;
@@ -144,7 +143,7 @@ public final class FrakenBok extends Person implements Visibility{
 
   @Override
   public int getVisibility() {
-    return view.hashCode() + attentionToWindow * 2;
+    return attentionToWindow;
   }
 
   @Override

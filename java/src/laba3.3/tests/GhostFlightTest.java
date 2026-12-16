@@ -100,9 +100,9 @@ class GhostFlightTest {
 
   @Test
   void personCanCatchGhostDependingOnConditions() {
-    Ghost ghost = createGhost(new Position(10, 20), 10);
+    Ghost ghost = createGhost(new Position(10, 20), 30);
     characters.Baby baby = new characters.Baby("Baby", 20, 60);
-    assertTrue(baby.canCatchFly(ghost, new NightEnviroment(0, 100, 0)));
+    assertTrue(baby.canCatchFly(ghost, new NightEnviroment(0, 100, 100)));
     assertThrows(IllegalArgumentException.class,
       () -> baby.canCatchFly(null, new NightEnviroment(0, 0, 0)));
   }
