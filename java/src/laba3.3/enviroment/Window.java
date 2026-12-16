@@ -40,7 +40,7 @@ public final class Window {
     double visibilityFactor = 0.25 + 0.75 * environment.getVisibility() / 100.0;
     double darknessFactor = 1.0 - 0.35 * environment.getDarkness() / 100.0;
     double effectiveRange = viewRange * visibilityFactor * darknessFactor;
-    return ghost.getFly().getPosition().getDistance() <= effectiveRange;
+    return ghost.getFly().getPosition().distance() <= effectiveRange;
   }
 
   public boolean canSee(Visibility vis, NightEnviroment env) {

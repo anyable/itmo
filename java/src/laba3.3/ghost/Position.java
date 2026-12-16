@@ -11,11 +11,4 @@ public record Position(double hight, double distance) {
     return new Position(hight + heightDelta, distance + distanceDelta);
   }
 
-  public double getHight() {
-    return hight;
-  }
-
-  public double getDistance() {
-    return distance;
-  }
 }

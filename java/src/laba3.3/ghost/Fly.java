@@ -47,12 +47,12 @@ public final class Fly {
         case DESASCEND -> nextPosition = position.shifted(-step, 0);
 
         case CULBIT -> {
-          double direction = position.getDistance() < 50 ? -step : step;
+          double direction = position.distance() < 50 ? -step : step;
           nextPosition = position.shifted(step, direction);
         }
         case CIRCLE -> {
-          double heightDirection = position.getHight() < 50 ? step : -step;
-          double distanceDirection = position.getDistance() < 50 ? step : -step;
+          double heightDirection = position.hight() < 50 ? step : -step;
+          double distanceDirection = position.distance() < 50 ? step : -step;
           nextPosition = position.shifted(heightDirection, distanceDirection);
         }
         case DRIFT -> {
